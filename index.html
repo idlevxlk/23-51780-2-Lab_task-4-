@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>City Gym Membership</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>City Gym Membership</h1>
+    </header>
+
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Fee (Taka)</th>
+        </tr>
+        <tr>
+            <td>Monthly Plan</td>
+            <td>1500</td>
+        </tr>
+        <tr>
+            <td>Quarterly Plan</td>
+            <td>4000</td>
+        </tr>
+        <tr>
+            <td>Yearly Plan</td>
+            <td>14000</td>
+        </tr>
+        <tr>
+            <td>Family Add-on (each)</td>
+            <td>500</td>
+        </tr>
+    </table>
+
+    <form onsubmit="return validateForm()" novalidate>
+
+        <div id="personal">
+
+            <h3>Personal Details</h3>
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+            <br>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age">
+            <div class="error" id="ageError"></div>
+            <br>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="text" id="mobile">
+            <div class="error" id="mobileError"></div>
+            <br>
+
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+            <div class="error" id="emailError"></div>
+            <br>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password">
+            <div class="error" id="passwordError"></div>
+            <br>
+
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword">
+            <div class="error" id="confirmError"></div>
+
+        </div>
+
+        <div id="membership">
+
+            <h3>Membership Plan</h3>
+
+            <label for="plan">Plan:</label>
+            <select id="plan">
+                <option value="">Select Plan</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
+            <div class="error" id="planError"></div>
+            <br>
+
+            <label for="startDate">Start Date:</label>
+            <input type="date" id="startDate">
+            <div class="error" id="dateError"></div>
+            <br>
+
+            <label>Workout Time:</label>
+            <br>
+
+            <div class="radio">
+                <input type="radio" name="workout" id="morning" value="Morning">
+                <label for="morning">Morning</label>
+            </div>
+
+            <div class="radio">
+                <input type="radio" name="workout" id="afternoon" value="Afternoon">
+                <label for="afternoon">Afternoon</label>
+            </div>
+
+            <div class="radio">
+                <input type="radio" name="workout" id="evening" value="Evening">
+                <label for="evening">Evening</label>
+            </div>
+
+            <div class="error" id="workoutError"></div>
+            <br>
+
+            <div class="half">
+                <label for="mainTrainer">Main Trainer:</label>
+                <select id="mainTrainer">
+                    <option value="">Select Trainer</option>
+                    <option value="Rafi">Rafi</option>
+                    <option value="Mitu">Mitu</option>
+                    <option value="Sabbir">Sabbir</option>
+                    <option value="Joya">Joya</option>
+                </select>
+                <div class="error" id="mainError"></div>
+            </div>
+
+            <div class="half">
+                <label for="backupTrainer">Backup Trainer:</label>
+                <select id="backupTrainer">
+                    <option value="">Select Trainer</option>
+                    <option value="Rafi">Rafi</option>
+                    <option value="Mitu">Mitu</option>
+                    <option value="Sabbir">Sabbir</option>
+                    <option value="Joya">Joya</option>
+                </select>
+                <div class="error" id="backupError"></div>
+            </div>
+            <br>
+
+            <label for="addons">Family Add-ons:</label>
+            <input type="number" id="addons">
+            <div class="error" id="addonsError"></div>
+
+        </div>
+
+        <div id="agreementSection">
+
+            <input type="checkbox" id="agreement" onchange="enableButton()">
+
+            <label for="agreement">
+                I am medically fit to exercise and I accept the gym rules.
+            </label>
+
+        </div>
+
+        <br>
+
+        <button type="submit" id="joinButton" disabled>Join Now</button>
+
+        <p id="finalMessage"></p>
+
+    </form>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
